@@ -29,20 +29,17 @@ static int minimax(Board *b, char turn, char me)
     return best;
 }
  
-/* WEEK 2 version: plays the first square that does not lose.
-   It never loses, but it does not look for the best move yet - the final
-   chooser (highest minimax score) replaces this function in Week 3. */
+/*  Week 3 version. */
 int computer_get_move(Board *b, char me)
 {
-    int p, score, first_free = 0;
+    int p, score, best = -2, best_move = 0;
  
     for (p = 1; p <= CELL_COUNT; p++) {
         if (!board_is_valid_move(b, p)) continue;
-        if (!first_free) first_free = p;
         board_make_move(b, p, me);
         score = minimax(b, other(me), me);
         board_undo_move(b, p);
-        if (score >= 0) return p;       /* win or draw: good enough for now */
+        if (score > best) { best = score; best_move = p; }
     }
-    return first_free;                  /* every move loses */
+    return best_move;
 }
