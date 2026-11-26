@@ -92,13 +92,17 @@ static int read_number(const char *prompt, int min, int max)
 int ui_get_move(const Board *b, char player, int time_limit)
 {
    char prompt[64];
+   time_t start = time(NULL);
    int pos;
  
-   (void)time_limit;                   /* the clock is added in Week 3 */
    snprintf(prompt, sizeof prompt, "%s%c" RESET " - choose a square (1-%d): ",
             player == PLAYER_X ? BLUE : YELLOW, player, CELL_COUNT);
    for (;;) {
        pos = read_number(prompt, 1, CELL_COUNT);
+       if (difftime(time(NULL), start) > time_limit) {
+           printf("Time's up! That took longer than %d seconds.\n", time_limit);
+           return UI_TIMEOUT;
+       }
        if (board_is_valid_move(b, pos))
            return pos;
        printf("  Square %d is already taken.\n", pos);
