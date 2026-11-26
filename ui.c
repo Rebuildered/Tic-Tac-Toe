@@ -131,3 +131,30 @@ void ui_show_game_result(char winner, const char *name_x, const char *name_o)
        printf(" (%s)\n", winner == PLAYER_X ? name_x : name_o);
    }
 }
+
+void ui_show_tutorial(void)
+{
+   printf("\n--- HOW TO PLAY ---\n");
+   printf("Player 1 is "); ui_print_mark(PLAYER_X);
+   printf(", Player 2 (or the computer) is "); ui_print_mark(PLAYER_O);
+   printf(".\nType the number of a free square and press Enter.\n");
+   printf("Get 3 in a row (row, column or diagonal) to win.\n");
+   printf("You have %d seconds for each move, or you lose the game.\n", TURN_TIME_SECONDS);
+   printf("The computer never loses, so a draw against it is a good result.\n");
+   printf("Tournament: a series of games, the most wins takes it. The starter alternates.\n");
+}
+ 
+int ui_menu_series_length(void)
+{
+   printf("\nSeries length\n  1) 3 games\n  2) 5 games\n  3) 7 games\n");
+   return 1 + 2 * read_number("Choice: ", 1, 3);   /* 1->3, 2->5, 3->7 */
+}
+ 
+void ui_show_scoreboard(const char *name_x, const char *name_o,
+                       int wins_x, int wins_o, int draws)
+{
+   printf("\n--- SCOREBOARD ---\n");
+   ui_print_mark(PLAYER_X); printf(" %-10s %d\n", name_x, wins_x);
+   ui_print_mark(PLAYER_O); printf(" %-10s %d\n", name_o, wins_o);
+   printf("  Draws      %d\n", draws);
+}
