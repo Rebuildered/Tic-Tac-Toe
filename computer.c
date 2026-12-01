@@ -43,3 +43,29 @@ int computer_get_move(Board *b, char me)
     }
     return best_move;
 }
+//Tournament game
+static void run_tournament(int vs_computer, const char *name_x, const char *name_o)
+{
+    int games = ui_menu_series_length();
+    int wins_x = 0, wins_o = 0, draws = 0, i;
+    char result;
+
+    for (i = 1; i <= games; i++) {
+        printf("\n===== GAME %d of %d =====\n", i, games);
+        result = play_game(vs_computer, (i % 2)
+                           ? PLAYER_X
+                           : PLAYER_O, name_x, name_o);
+        if (result == PLAYER_X)      wins_x++;
+        else if (result == PLAYER_O) wins_o++;
+        else                         draws++;
+        ui_show_scoreboard(name_x, name_o, wins_x, wins_o, draws);
+    }
+
+    if (wins_x == wins_o)
+        printf("\nThe tournament is tied!\n"); //drawn
+    else
+        printf("\n%s wins the tournament!\n", //won some one
+               wins_x > wins_o\
+               ? name_x         //True
+               : name_o);       //False
+}
